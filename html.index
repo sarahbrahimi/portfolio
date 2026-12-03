@@ -135,7 +135,7 @@
 </div>
 
 <script>
-// ===== EDIT YOUR CONTENT HERE ([brackets] are placeholders) =====
+// ===== EDIT YOUR CONTENT HERE =====
 const data = {
   initials: "SB",
   photo: "headshot.jpg", // your photo's file name (same folder) or an image link
@@ -170,13 +170,43 @@ const data = {
   ],
   languages: ["English (Fluent)", "Arabic (Fluent)", "French (Limited)"],
   projects: [
-    ["Website", "Living-Learning Community Website Redesign", "Redesigning and reformatting the community website to improve visual consistency and usability and to modernize the layout."],
-    ["Newsletter", "Biweekly Newsletter", "Designing and publishing a newsletter every two weeks."],
-    ["Social Media", "Community Social Media", "Aiding in the management of the social media account to strengthen community engagement and visibility."],
-    ["Recruitment", "Resident Recruitment Email", "Managing the Living-Learning Community email account to assist with resident recruitment."],
-    ["Leadership", "North African Student Association", "Serving as Vice President. [Describe an event or initiative you worked on]"],
-    ["Marketing", "Digital Marketing Certifications", "Completed Digital Marketing (Simplilearn) and Become an AI-Powered Marketer (Semrush)."]
-  ].map(([tab, title, explanation]) => ({ tab, title, explanation, benefit: "[How did this benefit you?]" }))
+    [
+      "Website",
+      "Living-Learning Community Website Redesign",
+      "Redesigning and reformatting the community website to improve visual consistency and usability and to modernize the layout.",
+      "Strengthened my web layout, content organization, and user-centered design skills while making program resources easier for incoming students to navigate."
+    ],
+    [
+      "Newsletter",
+      "Biweekly Newsletter",
+      "Designing and publishing a newsletter every two weeks to highlight upcoming events, deadlines, and community updates.",
+      "Developed consistent editorial workflows, visual formatting skills, and clear audience-focused communication."
+    ],
+    [
+      "Social Media",
+      "Community Social Media",
+      "Aiding in the management of the social media account to strengthen community engagement and visibility.",
+      "Learned how to plan cohesive content calendars and tailor messaging to increase student turnout and engagement."
+    ],
+    [
+      "Recruitment",
+      "Resident Recruitment Email",
+      "Managing the Living-Learning Community email account to assist with resident recruitment and answer prospective student inquiries.",
+      "Built professional communication habits, inbox triage workflows, and responsiveness when guiding prospective residents."
+    ],
+    [
+      "Leadership",
+      "North African Student Association",
+      "Serving as Vice President, coordinating cultural programming, board operations, and campus outreach initiatives.",
+      "Honed team leadership, event planning, and cross-organization collaboration across the Rutgers student community."
+    ],
+    [
+      "Marketing",
+      "Digital Marketing Certifications",
+      "Completed Digital Marketing (Simplilearn) and Become an AI-Powered Marketer (Semrush).",
+      "Gained practical frameworks in SEO, campaign analytics, and AI-assisted content strategy to apply directly to campus communications."
+    ]
+  ].map(([tab, title, explanation, benefit]) => ({ tab, title, explanation, benefit }))
 };
 
 // ===== Rendering =====
