@@ -72,6 +72,9 @@
   .tab[aria-selected="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
   .panel h3 { margin-bottom: 8px; }
   .panel h4 { margin: 16px 0 4px; }
+  .project-link { display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 999px; background: var(--banner); color: var(--text); font-weight: 600; text-decoration: none; }
+  .project-img { display: block; max-width: 220px; margin-top: 14px; border-radius: 12px; border: 1px solid var(--border); }
+  .project-embed { display: block; width: 100%; height: 420px; margin-top: 16px; border: 1px solid var(--border); border-radius: 12px; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
   @media (max-width: 760px) {
@@ -81,6 +84,7 @@
     main { padding: 16px; }
     .banner { padding: 24px; justify-content: center; text-align: center; }
     .two { grid-template-columns: 1fr; }
+    .project-embed { height: 320px; }
   }
 </style>
 </head>
@@ -151,161 +155,9 @@ const data = {
     { value: "3", label: "Certifications" },
     { value: "3", label: "Languages" }
   ],
-  skills: ["Website redesign", "Newsletter design", "Social media", "Email management", "Digital marketing", "AI-powered marketing", "Administrative support"],
+  skills: ["Website redesign", "Newsletter design", "Social media", "Email management", "Digital marketing", "AI-powered marketing", "Administrative support", "Brand identity"],
   jobs: [
     { title: "Office Assistant, LLC Residence Life", dates: "Rutgers University–New Brunswick · September 2025 – Present", detail: "Manage the Living-Learning Community email account for resident recruitment, redesign the community website, help run social media, publish a biweekly newsletter and support administrative and program tasks." }
   ],
   leadership: [
-    { title: "Vice President, North African Student Association", dates: "Rutgers University", detail: "" },
-    { title: "Member", dates: "Rutgers University", detail: "Muslim Business Student Association, Pre-Optometry Club, Blood Initiative and Red Cross Club" }
-  ],
-  education: [
-    { title: "Rutgers, The State University of New Jersey", dates: "Bachelor's in Biological Sciences · Expected May 2029", detail: "EOF Scholar (School of Arts and Sciences), Douglass Residential College" },
-    { title: "Cherry Hill High School East", dates: "High School Diploma · June 2025", detail: "College Board National First-Generation & African American Recognition Program, National English Honor Society, Interact Club, Muslim Student Association, Virtual Pre-Health Shadowing Volunteer" }
-  ],
-  certifications: [
-    { title: "Digital Marketing", dates: "Simplilearn · October 2026", detail: "" },
-    { title: "Become an AI-Powered Marketer", dates: "Semrush · October 2026", detail: "" },
-    { title: "QPR Suicide Prevention Gatekeeper Program", dates: "October 2025", detail: "" }
-  ],
-  languages: ["English (Fluent)", "Arabic (Fluent)", "French (Limited)"],
-  projects: [
-    [
-      "Website",
-      "Living-Learning Community Website Redesign",
-      "Redesigning and reformatting the community website to improve visual consistency and usability and to modernize the layout.",
-      "Strengthened my web layout, content organization, and user-centered design skills while making program resources easier for incoming students to navigate."
-    ],
-    [
-      "Newsletter",
-      "Biweekly Newsletter",
-      "Designing and publishing a newsletter every two weeks to highlight upcoming events, deadlines, and community updates.",
-      "Developed consistent editorial workflows, visual formatting skills, and clear audience-focused communication."
-    ],
-    [
-      "Social Media",
-      "Community Social Media",
-      "Aiding in the management of the social media account to strengthen community engagement and visibility.",
-      "Learned how to plan cohesive content calendars and tailor messaging to increase student turnout and engagement."
-    ],
-    [
-      "Recruitment",
-      "Resident Recruitment Email",
-      "Managing the Living-Learning Community email account to assist with resident recruitment and answer prospective student inquiries.",
-      "Built professional communication habits, inbox triage workflows, and responsiveness when guiding prospective residents."
-    ],
-    [
-      "Leadership",
-      "North African Student Association",
-      "Serving as Vice President, coordinating cultural programming, board operations, and campus outreach initiatives.",
-      "Honed team leadership, event planning, and cross-organization collaboration across the Rutgers student community."
-    ],
-    [
-      "Marketing",
-      "Digital Marketing Certifications",
-      "Completed Digital Marketing (Simplilearn) and Become an AI-Powered Marketer (Semrush).",
-      "Gained practical frameworks in SEO, campaign analytics, and AI-assisted content strategy to apply directly to campus communications."
-    ]
-  ].map(([tab, title, explanation, benefit]) => ({ tab, title, explanation, benefit }))
-};
-
-// ===== Rendering =====
-const $ = id => document.getElementById(id);
-function el(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
-
-["name", "headline", "summary"].forEach(k => $(k).textContent = data[k]);
-// Headshot: shows your initials until the photo is found
-$("headshot").textContent = data.initials;
-const img = new Image();
-img.alt = `Headshot of ${data.name}`;
-img.onload = () => $("headshot").replaceChildren(img);
-img.src = data.photo;
-
-data.contact.forEach((c, i) => {
-  const link = el("a", c.label);
-  link.href = c.url;
-  if (i) $("contactInfo").append(" · ");
-  $("contactInfo").append(link);
-});
-
-data.stats.forEach(s => {
-  const card = el("div", "", "card stat");
-  card.append(el("strong", s.value), el("span", s.label, "muted"));
-  $("stats").append(card);
-});
-data.skills.forEach(s => $("skills").append(el("li", s)));
-
-function addEntries(list, target) {
-  list.forEach(item => {
-    const box = el("div", "", "entry");
-    box.append(el("h3", item.title), el("p", item.dates, "muted"), el("p", item.detail));
-    $(target).append(box);
-  });
-}
-addEntries(data.jobs, "jobs");
-addEntries(data.education, "education");
-addEntries(data.leadership, "leadership");
-addEntries(data.certifications, "certifications");
-data.languages.forEach(l => $("languages").append(el("li", l)));
-
-// ===== Project tabs (click or arrow keys) =====
-data.projects.forEach((p, i) => {
-  const tab = el("button", p.tab, "tab");
-  tab.type = "button";
-  tab.id = `tab-${i}`;
-  tab.setAttribute("role", "tab");
-  tab.setAttribute("aria-controls", `panel-${i}`);
-  tab.addEventListener("click", () => selectTab(i));
-  $("tabs").append(tab);
-
-  const panel = el("div", "", "panel");
-  panel.id = `panel-${i}`;
-  panel.setAttribute("role", "tabpanel");
-  panel.setAttribute("aria-labelledby", `tab-${i}`);
-  panel.append(
-    el("h3", p.title),
-    el("h4", "About the project"), el("p", p.explanation),
-    el("h4", "How I benefited"), el("p", p.benefit)
-  );
-  $("panels").append(panel);
-});
-
-function selectTab(index) {
-  [...$("tabs").children].forEach((tab, i) => {
-    tab.setAttribute("aria-selected", i === index);
-    tab.tabIndex = i === index ? 0 : -1;
-    $(`panel-${i}`).hidden = i !== index;
-  });
-}
-selectTab(0);
-
-$("tabs").addEventListener("keydown", e => {
-  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-  if (!step) return;
-  const tabs = [...$("tabs").children];
-  const next = (tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length;
-  selectTab(next);
-  tabs[next].focus();
-});
-
-// ===== Dark mode =====
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  $("themeToggle").textContent = theme === "dark" ? "Light mode" : "Dark mode";
-}
-let saved = null;
-try { saved = localStorage.getItem("theme"); } catch (e) {}
-setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-$("themeToggle").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(next);
-  try { localStorage.setItem("theme", next); } catch (e) {}
-});
-</script>
-</body>
-</html>
+    { title: "Co-Founder & Vice President, North African
